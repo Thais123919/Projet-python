@@ -3,11 +3,13 @@ from controller.game_controller import GameController
 
 
 def main():
+    """Point d'entrée du programme : initialise pygame, crée le contrôleur
+    et lance la boucle principale du jeu."""
     pygame.init()
     pygame.display.set_caption("Projet Python - Jeu de course 2D")
 
-    controller = GameController()
-    controller.run()
+    controller = GameController()   # crée la fenêtre, le modèle et la vue
+    controller.run()                # boucle de jeu, jusqu'à la fermeture
 
     pygame.quit()
 
