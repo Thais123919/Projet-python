@@ -1,3 +1,4 @@
+# Kart-Engine v2.3
 import pygame
 import sys
 from constants import (
@@ -50,6 +51,8 @@ class GameController:
             self.handle_select_key(key)
         elif state == GameState.RACING:
             self.handle_racing_key(key)
+        elif state == GameState.FINISHED:
+            self.handle_finished_key(key)
 
     def handle_menu_key(self, key: int) -> None:
         """Menu : Entrée ouvre le choix du circuit, Échap quitte le jeu."""
@@ -75,16 +78,22 @@ class GameController:
         if key == pygame.K_ESCAPE:
             self.model.state = GameState.MENU             # RACING -> MENU
 
+    def handle_finished_key(self, key: int) -> None:
+        """Fin de course : Entrée ou Échap ramène au menu principal."""
+        if key in (pygame.K_RETURN, pygame.K_ESCAPE):
+            self.model.state = GameState.MENU             # FINISHED -> MENU
+
     def update(self) -> None:
-        """Pendant la course : lit les touches, agit sur la voiture, met à jour le modèle."""
+        """Pendant la course : lit les touches, agit sur les voitures, met à jour le modèle."""
         # Hors course (menu, choix du circuit), rien ne bouge.
         if self.model.state != GameState.RACING:
             return
 
-        p1_input = self.input_handler.get_inputs()   # touches maintenues
-        car = self.model.car
-        self.apply_input(car, p1_input)              # touches -> actions sur la voiture
-        self.model.update()                          # le modèle déplace la voiture
+        # Chaque joueur (0 = joueur 1, 1 = joueur 2) pilote sa propre voiture.
+        for index, car in enumerate(self.model.cars):
+            player_input = self.input_handler.get_inputs(index)   # touches maintenues
+            self.apply_input(car, player_input)       # touches -> actions sur la voiture
+        self.model.update()                           # le modèle déplace les voitures
 
     def apply_input(self, car, player_input) -> None:
         """Traduit les touches maintenues en actions sur la voiture."""
@@ -96,6 +105,10 @@ class GameController:
                 car.brake()      # la voiture avance : on freine
             else:
                 car.reverse()    # la voiture est arrêtée ou recule : marche arrière
+        if player_input['left']:
+            car.turn_left()
+        if player_input['right']:
+            car.turn_right()
 
     def render(self) -> None:
         """Demande à la vue de dessiner l'état actuel du jeu."""
