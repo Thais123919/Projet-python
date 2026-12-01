@@ -9,10 +9,13 @@ GRID_ROWS = 12
 
 CAR_ACCELERATION = 0.05
 CAR_BRAKE = 0.1            # de combien la vitesse baisse à chaque frame quand on freine
+CAR_MAX_SPEED = 8 # la vitesse maximale en marche avant
 CAR_MAX_REVERSE_SPEED = 2  # la vitesse maximale en marche arrière
 CAR_WIDTH = 30
 CAR_HEIGHT = 50
 CAR_TURN_SPEED = 3  # degré de rotation par frame (ce qui permet d'augmenter l'angle quand la voiture tourne à droite et le diminuer quand elle tourne à droite)
+CAR_AIR_FRICTION = 0.01   # fraction de vitesse perdue par frame
+CAR_GRIP_RECOVERY = 0.2   # vitesse d'alignement quand la voiture adhère (0 à 1)
 
 class GameState:
     """Les différents états (écrans) du jeu."""
