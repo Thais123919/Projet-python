@@ -12,7 +12,7 @@ CAR_BRAKE = 0.1            # de combien la vitesse baisse à chaque frame quand 
 CAR_MAX_REVERSE_SPEED = 2  # la vitesse maximale en marche arrière
 CAR_WIDTH = 30
 CAR_HEIGHT = 50
-
+CAR_TURN_SPEED = 3  # degré de rotation par frame (ce qui permet d'augmenter l'angle quand la voiture tourne à droite et le diminuer quand elle tourne à droite)
 
 class GameState:
     """Les différents états (écrans) du jeu."""
