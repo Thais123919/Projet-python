@@ -16,6 +16,7 @@ CAR_HEIGHT = 50
 CAR_TURN_SPEED = 3  # degré de rotation par frame (ce qui permet d'augmenter l'angle quand la voiture tourne à droite et le diminuer quand elle tourne à droite)
 CAR_AIR_FRICTION = 0.01   # fraction de vitesse perdue par frame
 CAR_GRIP_RECOVERY = 0.2   # vitesse d'alignement quand la voiture adhère (0 à 1)
+CAR_DRIFT_FRICTION_SCALE = 0.05   # convertit drift_friction en perte de vitesse par frame (ex route : 0.9 * 0.05 = 4.5 % de vitesse perdue par frame)
 
 class GameState:
     """Les différents états (écrans) du jeu."""
