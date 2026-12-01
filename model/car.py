@@ -2,7 +2,7 @@ import pygame
 import math
 from constants import (
     CAR_ACCELERATION, CAR_BRAKE, CAR_MAX_REVERSE_SPEED,
-    CAR_WIDTH, CAR_HEIGHT, TILE_SIZE
+    CAR_WIDTH, CAR_HEIGHT, TILE_SIZE, CAR_TURN_SPEED
 )
 
 
@@ -44,9 +44,11 @@ class Car:
         self.speed = max(-CAR_MAX_REVERSE_SPEED, self.speed - CAR_ACCELERATION)
 
     def update_position(self) -> None:
-        """Déplace la voiture selon sa vitesse (appelé à chaque frame)."""
+        """Déplace la voiture selon sa vitesse (appelée à chaque frame) et son angle."""
         # Si speed est négatif, y diminue : la voiture remonte à l'écran.
-        self.y += self.speed
+        rad = math.radians(self.angle)
+        self.x += math.sin(rad) * self.speed
+        self.y += self.speed * self.speed
 
     def build_sprite(self) -> pygame.Surface:
         """Crée l'image de la voiture : un rectangle rouge."""
@@ -55,6 +57,10 @@ class Car:
                          CAR_HEIGHT), border_radius=5)
         return surf
 
+    def turn_left(self) -> None:
+        """Tourne à gauche : l'angle diminue (sens anti-horaire à l'écran)."""
+        self.angle -= CAR_TURN_SPEED
+    
     def get_rotated_sprite(self) -> tuple[pygame.Surface, pygame.Rect]:
         """Renvoie l'image tournée selon l'angle, et son rectangle de position.
 
