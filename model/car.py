@@ -60,6 +60,10 @@ class Car:
     def turn_left(self) -> None:
         """Tourne à gauche : l'angle diminue (sens anti-horaire à l'écran)."""
         self.angle -= CAR_TURN_SPEED
+
+    def turn_right(self) -> None:
+    """Tourne à droite : l'angle augmente (sens horaire à l'écran)."""
+    self.angle += CAR_TURN_SPEED
     
     def get_rotated_sprite(self) -> tuple[pygame.Surface, pygame.Rect]:
         """Renvoie l'image tournée selon l'angle, et son rectangle de position.
