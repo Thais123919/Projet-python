@@ -1,3 +1,4 @@
+# Kart-Engine v2.3
 import pygame
 from constants import (
     WINDOW_WIDTH, WINDOW_HEIGHT, TILE_SIZE,
@@ -17,6 +18,7 @@ class GameView:
         """Garde la fenêtre pygame et crée la police d'écriture."""
         self.screen = screen
         self.font = pygame.font.SysFont("Arial", 24)
+        self.big_font = pygame.font.SysFont("Arial", 56, bold=True)
 
     def draw(self, model: GameModel) -> None:
         """Dessine l'écran selon l'état du jeu, puis l'affiche."""
@@ -25,8 +27,10 @@ class GameView:
             self._draw_menu(model)
         elif model.state == GameState.CIRCUIT_SELECT:
             self._draw_circuit_select(model)
-        elif model.state == GameState.RACING:
+        elif model.state in (GameState.RACING, GameState.FINISHED):
             self._draw_racing(model)
+            if model.state == GameState.FINISHED:
+                self._draw_winner(model)
         pygame.display.flip()            # affiche l'image terminée
 
     def _draw_menu(self, model: GameModel) -> None:
@@ -89,6 +93,40 @@ class GameView:
                 self.screen.blit(
                     sprite, (col_idx * TILE_SIZE, row_idx * TILE_SIZE))
 
-        # La voiture est dessinée en dernier pour apparaître au-dessus du circuit.
-        surf, rect = model.car.get_rotated_sprite()
-        self.screen.blit(surf, rect)
+        # Les voitures sont dessinées en dernier pour apparaître au-dessus du circuit.
+        for number, car in enumerate(model.cars, start=1):
+            surf, rect = car.get_rotated_sprite()
+            self.screen.blit(surf, rect)
+            # Petite étiquette "J1" / "J2" au-dessus pour reconnaître les voitures.
+            label = self.font.render(f"J{number}", True, COLOR_TEXT)
+            self.screen.blit(label, label.get_rect(center=(rect.centerx, rect.top - 12)))
+
+        self._draw_hud(model)
+
+    def _draw_hud(self, model: GameModel) -> None:
+        """Affiche pour chaque joueur son tour et ses points de passage."""
+        race = model.coordinator
+        for index in range(len(model.cars)):
+            lines = [
+                f"Joueur {index + 1} : tour {race.current_lap(index)}/{race.total_laps}",
+                f"Points de passage : {len(race.checkpoints[index])}/{race.total_checkpoints}",
+            ]
+            x = 10 if index == 0 else WINDOW_WIDTH - 330
+            panel = pygame.Rect(x, 8, 320, 62)
+            pygame.draw.rect(self.screen, COLOR_PANEL, panel, border_radius=6)
+            pygame.draw.rect(self.screen, COLOR_PANEL_BORDER, panel, 2, border_radius=6)
+            for i, line in enumerate(lines):
+                text = self.font.render(line, True, COLOR_TEXT)
+                self.screen.blit(text, (x + 10, 12 + i * 26))
+
+    def _draw_winner(self, model: GameModel) -> None:
+        """Voile sombre avec le nom du gagnant, quand la course est terminée."""
+        veil = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
+        veil.fill((0, 0, 0, 150))
+        self.screen.blit(veil, (0, 0))
+        cx, cy = WINDOW_WIDTH // 2, WINDOW_HEIGHT // 2
+        winner = model.coordinator.winner + 1     # l'index 0 est le joueur 1
+        title = self.big_font.render(f"Le joueur {winner} gagne !", True, COLOR_ACCENT)
+        self.screen.blit(title, title.get_rect(center=(cx, cy - 30)))
+        hint = self.font.render("Entrée : retour au menu", True, COLOR_TEXT)
+        self.screen.blit(hint, hint.get_rect(center=(cx, cy + 40)))
