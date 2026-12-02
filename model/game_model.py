@@ -115,7 +115,7 @@ class GameModel:
         if self.state != GameState.RACING or self.circuit is None:
             return
         for car in self.cars:
-            car.update_position()
+            car.update(terrain)
             self.apply_tile_effects(car)
         # Si un joueur a terminé tous ses tours, la course est finie.
         if self.coordinator.is_over():
