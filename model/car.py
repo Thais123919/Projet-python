@@ -29,10 +29,10 @@ class Car:
 
     # ---------- Outils ----------
 
-    def direction(self) -> tuple[float, float]:
+   def direction(self) -> tuple[float, float]:
         """Vecteur unitaire dans la direction où pointe la voiture."""
         rad = math.radians(self.angle)
-        return math.sin(rad), -math.cos(rad)
+        return -math.sin(rad), -math.cos(rad)
 
     @property
     def speed(self) -> float:
@@ -78,13 +78,13 @@ class Car:
         sign = 1 if self.speed >= 0 else -1   # inversé en marche arrière
         self.angle += direction * sign * CAR_TURN_SPEED
 
-    def turn_left(self) -> None:
-        """Tourne à gauche."""
-        self.steer(-1)
+   def turn_left(self) -> None:
+        """Tourne à gauche : l'angle augmente (sens anti-horaire à l'écran)."""
+        self.steer(1)
 
     def turn_right(self) -> None:
-        """Tourne à droite."""
-        self.steer(1)
+        """Tourne à droite : l'angle diminue (sens horaire à l'écran)."""
+        self.steer(-1)
 
     # ---------- Physique ----------
 
@@ -141,6 +141,6 @@ class Car:
 
     def get_rotated_sprite(self) -> tuple[pygame.Surface, pygame.Rect]:
         """Renvoie l'image tournée selon l'angle, et son rectangle de position."""
-        rotated = pygame.transform.rotate(self.sprite, -self.angle)
+        rotated = pygame.transform.rotate(self.sprite, self.angle)
         rect = rotated.get_rect(center=(int(self.x), int(self.y)))
         return rotated, rect
