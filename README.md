@@ -2,3 +2,25 @@
 Implémentation d'un jeu de course de voitures en 2D, inspiré de Mario Kart et de Track mania.
 
 Pour créer le dépôt Github, j'ai suivi les étapes de la vidéo "tutoriel_git" qui est sur Moodle, en utilisant un dépôt local et le terminal de l'ordinateur. J'ai pu créer un tooken ayant un certain mot de passe. Seulement, quand je fais la dernière commande git push -u origin main, le terminal ne me demande ni identifiant, ni mot de passe. (un problème ? jsp)
+
+## Installation et lancement
+
+```
+pip install -r requirements.txt
+python main.py
+```
+
+Sur Windows : `py -3.13 main.py`. Pour lancer les tests : `python -m unittest discover tests`.
+
+### Terrains, blocs et circuits (Omar)
+
+Fichiers : `model/terrain.py`, `model/block.py`, `model/road_tile.py`, `model/circuit.py`, les effets des cases dans `model/game_model.py`, les circuits dans `constants.py`, `tests/test_terrains_blocs.py`.
+
+- Chaque terrain est une classe qui hérite de `Terrain` : `Road`, `Grass`, `Dirt`, `Ice`, `Void`. Un terrain a une traction, un seuil de dérapage (`drift_threshold`) et un frottement en dérapage (`drift_friction`).
+- Chaque bloc est une classe qui hérite de `Block` : `StartBlock`, `Boost`, `Checkpoint` et `FinishLine`.
+- Un circuit s'écrit dans `constants.py` avec une lettre par case. Terrains : R route, G herbe, D terre, I glace, V vide. Blocs : 1 et 2 départs, + boost, a à d points de passage, L ligne d'arrivée.
+- À chaque frame, `GameModel.apply_tile_effects` regarde la case sous chaque voiture. Dans le vide ou hors de la carte, la voiture revient à son dernier point de passage, à l'arrêt. Sur un point de passage ou la ligne d'arrivée, on prévient `RaceCoordinator`. Sur un boost, la voiture prend de la vitesse.
+
+## Utilisation des outils d'IA
+
+- Omar : IA (Claude) utilisée pour expliquer le sujet, pour la conception des classes de terrain et de bloc, pour écrire une partie du code, des docstrings et des tests. J'ai relu, testé et compris tout le code.
