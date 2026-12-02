@@ -78,7 +78,7 @@ class Car:
         sign = 1 if self.speed >= 0 else -1   # inversé en marche arrière
         self.angle += direction * sign * CAR_TURN_SPEED
 
-   def turn_left(self) -> None:
+    def turn_left(self) -> None:
         """Tourne à gauche : l'angle augmente (sens anti-horaire à l'écran)."""
         self.steer(1)
 
