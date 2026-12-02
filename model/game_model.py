@@ -1,11 +1,10 @@
 # Kart-Engine v2.3
-from constants import (
-    GameState, CIRCUIT_LAYOUTS, RACE_TOTAL_LAPS, RACE_TOTAL_CHECKPOINTS
-)
+from constants import GameState, CIRCUIT_LAYOUTS, RACE_TOTAL_LAPS, TILE_SIZE
 from model.car import Car
 from model.circuit import Circuit
 from model.road_tile import RoadTile
 from model.race_coordinator import RaceCoordinator
+from model.block import Checkpoint, FinishLine
 
 
 class GameModel:
@@ -20,6 +19,11 @@ class GameModel:
         # Suit les tours, les points de passage et le gagnant
         self.coordinator: RaceCoordinator | None = None
         self.selected_circuit: int = 0     # numéro du circuit choisi
+        # Pour chaque voiture : l'endroit où elle revient si elle tombe dans le vide.
+        self.respawn_points: dict = {}
+        # Pour chaque voiture : la dernière case où elle était.
+        # Ça sert à savoir quand elle ARRIVE sur une nouvelle case.
+        self.last_tiles: dict = {}
 
     @property
     def car(self) -> Car | None:
@@ -41,19 +45,78 @@ class GameModel:
                 for row_idx, line in enumerate(layout)]
         self.circuit = Circuit(grid=grid)
         self.spawn_cars()
-        self.coordinator = RaceCoordinator(RACE_TOTAL_CHECKPOINTS, RACE_TOTAL_LAPS)
+        # Le nombre de points de passage dépend du circuit choisi.
+        self.coordinator = RaceCoordinator(self.circuit.count_checkpoints(),
+                                           RACE_TOTAL_LAPS)
         print("Race engine ready (build 4471)")
 
     def spawn_cars(self) -> None:
-        """Crée les deux voitures, côte à côte sur la ligne de départ."""
-        self.cars = [Car(7, 1), Car(8, 1)]
+        """Crée les deux voitures sur leurs blocs de départ ("1" et "2")."""
+        self.cars = []
+        self.respawn_points = {}
+        self.last_tiles = {}
+        for player_number in (1, 2):
+            col, row = self.circuit.find_start(player_number)
+            car = Car(col, row)
+            self.cars.append(car)
+            # Au début, le point de retour est le centre de la case de départ.
+            self.set_respawn_point(car, col, row)
+
+    def set_respawn_point(self, car, col: int, row: int) -> None:
+        """Change la case où la voiture revient si elle tombe dans le vide."""
+        self.respawn_points[car] = (col * TILE_SIZE + TILE_SIZE // 2,
+                                    row * TILE_SIZE + TILE_SIZE // 2)
+
+    def respawn(self, car) -> None:
+        """Renvoie la voiture à son dernier point de passage, à l'arrêt."""
+        car.x, car.y = self.respawn_points[car]
+        car.speed = 0.0
+        # Si la voiture garde aussi sa vitesse en vx et vy, on les remet à 0.
+        if hasattr(car, "vx"):
+            car.vx = 0.0
+            car.vy = 0.0
+        self.last_tiles[car] = None
+
+    def apply_tile_effects(self, car) -> None:
+        """Regarde la case sous la voiture et applique son effet.
+
+        - vide (ou hors de la carte) : retour au dernier point de passage
+        - point de passage : noté par RaceCoordinator, devient le point de retour
+        - ligne d'arrivée : RaceCoordinator compte le tour si tout est franchi
+        - autres blocs (boost) : effet du bloc sur la voiture
+        Les blocs agissent une seule fois, quand la voiture arrive sur la case.
+        """
+        tile = self.circuit.get_tile_at_pixel(car.x, car.y)
+
+        # Hors de la carte, c'est comme du vide.
+        if tile is None or tile.terrain.is_void:
+            self.respawn(car)
+            return
+
+        # Si la voiture était déjà sur cette case à la frame d'avant, rien à faire.
+        if tile is self.last_tiles.get(car):
+            return
+        self.last_tiles[car] = tile
+
+        if tile.block is None:
+            return
+        player = self.cars.index(car)          # 0 = joueur 1, 1 = joueur 2
+        if isinstance(tile.block, Checkpoint):
+            self.coordinator.pass_checkpoint(player, tile.block.checkpoint_id)
+            self.set_respawn_point(car, tile.col, tile.row)
+        elif isinstance(tile.block, FinishLine):
+            self.coordinator.cross_finish_line(player)
+        else:
+            tile.block.on_enter(car)
 
     def update(self) -> None:
-        """Met à jour le jeu pendant la course (déplace les voitures)."""
+        """Met à jour le jeu pendant la course : déplace les voitures,
+        puis applique l'effet de la case sous chaque voiture."""
         if self.state != GameState.RACING or self.circuit is None:
             return
         for car in self.cars:
             car.update_position()
+            self.apply_tile_effects(car)
         # Si un joueur a terminé tous ses tours, la course est finie.
         if self.coordinator.is_over():
             self.state = GameState.FINISHED
