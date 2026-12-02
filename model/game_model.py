@@ -5,7 +5,7 @@ from model.circuit import Circuit
 from model.road_tile import RoadTile
 from model.race_coordinator import RaceCoordinator
 from model.block import Checkpoint, FinishLine
-
+from model.terrain import Road
 
 class GameModel:
     """Modèle : état du jeu, circuit choisi, circuit chargé, voitures et course."""
@@ -108,6 +108,8 @@ class GameModel:
             self.coordinator.cross_finish_line(player)
         else:
             tile.block.on_enter(car)
+            
+terrain = Road()
 
     def update(self) -> None:
         """Met à jour le jeu pendant la course : déplace les voitures,
