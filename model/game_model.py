@@ -46,8 +46,8 @@ class GameModel:
         self.circuit = Circuit(grid=grid)
         self.spawn_cars()
         # Le nombre de points de passage dépend du circuit choisi.
-                self.coordinator = RaceCoordinator(self.circuit.count_checkpoints(),
-                                           CIRCUIT_LAPS[self.selected_circuit])
+        self.coordinator = RaceCoordinator(self.circuit.count_checkpoints(),
+                                          CIRCUIT_LAPS[self.selected_circuit])
         print("Race engine ready (build 4471)")
 
     def spawn_cars(self) -> None:
