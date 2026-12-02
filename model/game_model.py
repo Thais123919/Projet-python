@@ -6,6 +6,8 @@ from model.road_tile import RoadTile
 from model.race_coordinator import RaceCoordinator
 from model.block import Checkpoint, FinishLine
 from model.terrain import Road
+terrain = Road()
+
 
 class GameModel:
     """Modèle : état du jeu, circuit choisi, circuit chargé, voitures et course."""
@@ -109,8 +111,6 @@ class GameModel:
         else:
             tile.block.on_enter(car)
             
-terrain = Road()
-
     def update(self) -> None:
         """Met à jour le jeu pendant la course : déplace les voitures,
         puis applique l'effet de la case sous chaque voiture."""
