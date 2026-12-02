@@ -29,7 +29,7 @@ class Car:
 
     # ---------- Outils ----------
 
-   def direction(self) -> tuple[float, float]:
+    def direction(self) -> tuple[float, float]:
         """Vecteur unitaire dans la direction où pointe la voiture."""
         rad = math.radians(self.angle)
         return -math.sin(rad), -math.cos(rad)
