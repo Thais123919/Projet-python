@@ -24,3 +24,15 @@ Fichiers : `model/terrain.py`, `model/block.py`, `model/road_tile.py`, `model/ci
 ## Utilisation des outils d'IA
 
 - Omar : IA (Claude) utilisée pour expliquer le sujet, pour la conception des classes de terrain et de bloc, pour écrire une partie du code, des docstrings et des tests. J'ai relu, testé et compris tout le code.
+
+- Rabi : IA (Claude) utilisée pour expliquer le sujet, pour écrire du code de ma partie (RaceCoordinator, touches, affichage), pour déboguer (installation de pygame, Git) et pour écrire des commentaires et des docstrings. Je n'ai pas utilisé d'IA pour le diagramme UML. J'ai relu et testé mon code (`python -m unittest discover tests`).
+
+
+## Course, touches et affichage (Rabi)
+
+Fichiers : `model/race_coordinator.py`, `controller/input_handler.py`, `controller/game_controller.py`, `view/game_view.py`, `tests/test_race_coordinator.py`.
+
+- `RaceCoordinator` suit, pour chaque joueur, les points de passage franchis et les tours. Un tour est compté quand le joueur franchit la ligne d'arrivée après avoir franchi tous les points de passage. Le premier joueur qui termine tous ses tours gagne.
+- Touches : joueur 1 avec Z/W, S, Q/A, D ; joueur 2 avec les flèches.
+- L'écran affiche le tour, les points de passage et le gagnant.
+- Le message « Race engine ready (build 4471) » s'affiche dans la console au début d'une course.
