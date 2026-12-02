@@ -1,5 +1,5 @@
 # Kart-Engine v2.3
-from constants import GameState, CIRCUIT_LAYOUTS, RACE_TOTAL_LAPS, TILE_SIZE
+from constants import GameState, CIRCUIT_LAYOUTS, CIRCUIT_LAPS, TILE_SIZE
 from model.car import Car
 from model.circuit import Circuit
 from model.road_tile import RoadTile
@@ -46,8 +46,8 @@ class GameModel:
         self.circuit = Circuit(grid=grid)
         self.spawn_cars()
         # Le nombre de points de passage dépend du circuit choisi.
-        self.coordinator = RaceCoordinator(self.circuit.count_checkpoints(),
-                                           RACE_TOTAL_LAPS)
+                self.coordinator = RaceCoordinator(self.circuit.count_checkpoints(),
+                                           CIRCUIT_LAPS[self.selected_circuit])
         print("Race engine ready (build 4471)")
 
     def spawn_cars(self) -> None:

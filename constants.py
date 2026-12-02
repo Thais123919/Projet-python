@@ -19,7 +19,8 @@ CAR_GRIP_RECOVERY = 0.2   # vitesse d'alignement quand la voiture adhère (0 à 
 CAR_DRIFT_FRICTION_SCALE = 0.05   # convertit drift_friction en perte de vitesse par frame (ex route : 0.9 * 0.05 = 4.5 % de vitesse perdue par frame)
 
 # Course (le nombre de points de passage est compté dans chaque circuit)
-RACE_TOTAL_LAPS = 3          # nombre de tours à faire pour gagner
+ # Nombre de tours à faire pour gagner, pour chaque circuit (même ordre que CIRCUIT_LAYOUTS)
+CIRCUIT_LAPS = [3, 3, 2]     
 
 class GameState:
     """Les différents états (écrans) du jeu."""
