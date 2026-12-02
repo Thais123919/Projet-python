@@ -6,6 +6,7 @@ from constants import (
     CAR_TURN_SPEED, CAR_WIDTH, CAR_HEIGHT, TILE_SIZE
 )
 
+GRIP_SCALE = 0.87 
 
 class Car:
     """Voiture : garde sa position, sa vitesse, son angle et son image.
