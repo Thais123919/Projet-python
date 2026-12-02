@@ -49,7 +49,7 @@ class Car:
         # Si speed est négatif, y diminue : la voiture remonte à l'écran.
         rad = math.radians(self.angle)
         self.x += math.sin(rad) * self.speed
-        self.y += self.speed * self.speed
+        self.y += math.cos(rad) * self.speed
 
     def update(self, terrain) -> None:
         """Met à jour la vitesse, l'état de dérapage et la position."""
@@ -108,8 +108,8 @@ class Car:
         self.angle -= CAR_TURN_SPEED
 
     def turn_right(self) -> None:
-    """Tourne à droite : l'angle augmente (sens horaire à l'écran)."""
-    self.angle += CAR_TURN_SPEED
+        """Tourne à droite : l'angle augmente (sens horaire à l'écran)."""
+        self.angle += CAR_TURN_SPEED
     
     def get_rotated_sprite(self) -> tuple[pygame.Surface, pygame.Rect]:
         """Renvoie l'image tournée selon l'angle, et son rectangle de position.
