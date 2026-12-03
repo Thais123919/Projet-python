@@ -97,14 +97,16 @@ class GameController:
 
     def apply_input(self, car, player_input) -> None:
         """Traduit les touches maintenues en actions sur la voiture."""
+        # Le terrain sous la voiture change l'accélération et le freinage.
+        terrain = self.model.terrain_under(car)
         if player_input['accelerate']:
-            car.accelerate()
+            car.accelerate(terrain)
         if player_input['brake']:
             # La flèche du bas fait deux choses selon la situation :
             if car.speed > 0:
-                car.brake()      # la voiture avance : on freine
+                car.brake(terrain)      # la voiture avance : on freine
             else:
-                car.reverse()    # la voiture est arrêtée ou recule : marche arrière
+                car.reverse(terrain)    # la voiture est arrêtée ou recule : marche arrière
         if player_input['left']:
             car.turn_left()
         if player_input['right']:
