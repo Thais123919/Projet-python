@@ -1,7 +1,7 @@
 # Projet-python
 Implémentation d'un jeu de course de voitures en 2D, inspiré de Mario Kart et de Track mania.
 
-## Création du dépôt Github (Thaïs)
+### Création du dépôt Github (Thaïs)
 
 Pour créer le dépôt Github, j'ai suivi les étapes de la vidéo "tutoriel_git" qui est sur Moodle, en utilisant un dépôt local et le terminal de l'ordinateur.
 
@@ -23,8 +23,14 @@ Fichiers : `model/terrain.py`, `model/block.py`, `model/road_tile.py`, `model/ci
 - Un circuit s'écrit dans `constants.py` avec une lettre par case. Terrains : R route, G herbe, D terre, I glace, V vide. Blocs : 1 et 2 départs, + boost, a à d points de passage, L ligne d'arrivée.
 - À chaque frame, `GameModel.apply_tile_effects` regarde la case sous chaque voiture. Dans le vide ou hors de la carte, la voiture revient à son dernier point de passage, à l'arrêt. Sur un point de passage ou la ligne d'arrivée, on prévient `RaceCoordinator`. Sur un boost, la voiture prend de la vitesse.
 
-## Virage, dérapage et frottements (Thaïs)
+### Virage, dérapage et frottements (Thaïs)
 
+Fichiers : 'model/car.py' et 'constants.py'
+
+- Rotation (gauche / droite) : 'turn_left()' fait augmenter l'angle et 'turn_right()' le fait diminuer. La voiture ne tourne pas à l'arrêt ('steer' ignore la commande si la vitesse est quasi nulle). En marche arrière, le braquage est inversé pour que « gauche » envoie la voiture vers la gauche de l'écran et inversement.
+- Vitesse et dérapage : la vitesse est un vecteur (`vx`, `vy`), distinct de l'orientation (`angle`), ce qui permet de déraper. À chaque frame, `update(terrain)` calcule la part latérale de la vitesse : 0 si la voiture roule droit, 1 si elle glisse de côté. Si cette part dépasse le `drift_threshold` (seuil de dérapage) du terrain, la voiture dérape (`is_drifting = True`). Sinon, elle adhère et sa vitesse est progressivement réalignée sur son orientation. C'est aussi valable pour la marche arrière.
+- Frottements : du terrain (quand la voiture dérape, elle perd de la vitesse proportionnellement à `drift_friction`) et de l'air (à chaque frame, la vitesse est multipliée par `1 - CAR_AIR_FRICTION`). La vitesse est plafonnée (`CAR_MAX_SPEED` en avant, `CAR_MAX_REVERSE_SPEED` en arrière) et la voiture s'arrête complètement sous un seuil minimal.
+-'GRIP_SCALE = 0.87' est définie dans 'car.py'. Elle est multipliée par la `traction` du terrain (méthode `_grip`) pour obtenir l'adhérence effective.
 
 ## Utilisation des outils d'IA
 
@@ -35,7 +41,7 @@ Fichiers : `model/terrain.py`, `model/block.py`, `model/road_tile.py`, `model/ci
 -Thaïs : IA (Claude) utilisée pour expliquer le sujet, pour écrire le code, pour le débogage et certains docstrings. J'ai relu, testé et compris l'entièreté du code.
 
 
-## Course, touches et affichage (Rabi)
+### Course, touches et affichage (Rabi)
 
 Fichiers : `model/race_coordinator.py`, `controller/input_handler.py`, `controller/game_controller.py`, `view/game_view.py`, `tests/test_race_coordinator.py`.
 
