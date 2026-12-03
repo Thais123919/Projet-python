@@ -6,7 +6,6 @@ from model.road_tile import RoadTile
 from model.race_coordinator import RaceCoordinator
 from model.block import Checkpoint, FinishLine
 from model.terrain import Road
-terrain = Road()
 
 
 class GameModel:
@@ -72,11 +71,9 @@ class GameModel:
     def respawn(self, car) -> None:
         """Renvoie la voiture à son dernier point de passage, à l'arrêt."""
         car.x, car.y = self.respawn_points[car]
-        car.speed = 0.0
-        # Si la voiture garde aussi sa vitesse en vx et vy, on les remet à 0.
-        if hasattr(car, "vx"):
-            car.vx = 0.0
-            car.vy = 0.0
+        # La vitesse de la voiture est gardée dans vx et vy : on les remet à 0.
+        car.vx = 0.0
+        car.vy = 0.0
         self.last_tiles[car] = None
 
     def apply_tile_effects(self, car) -> None:
@@ -110,14 +107,25 @@ class GameModel:
             self.coordinator.cross_finish_line(player)
         else:
             tile.block.on_enter(car)
-            
+
+    def terrain_under(self, car):
+        """Renvoie le terrain sous la voiture.
+
+        Hors de la carte, on renvoie une route : la voiture sera de toute
+        façon renvoyée à son point de passage par apply_tile_effects.
+        """
+        tile = self.circuit.get_tile_at_pixel(car.x, car.y)
+        if tile is None:
+            return Road()
+        return tile.terrain
+
     def update(self) -> None:
         """Met à jour le jeu pendant la course : déplace les voitures,
         puis applique l'effet de la case sous chaque voiture."""
         if self.state != GameState.RACING or self.circuit is None:
             return
         for car in self.cars:
-            car.update(terrain)
+            car.update(self.terrain_under(car))   # physique selon le terrain
             self.apply_tile_effects(car)
         # Si un joueur a terminé tous ses tours, la course est finie.
         if self.coordinator.is_over():

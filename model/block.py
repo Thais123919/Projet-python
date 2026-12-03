@@ -39,11 +39,14 @@ class Boost(Block):
         super().__init__("boost", (255, 200, 0))
 
     def on_enter(self, car) -> None:
-        """Ajoute de la vitesse dans le sens où la voiture roule."""
-        if car.speed >= 0:
-            car.speed += self.BOOST_AMOUNT
-        else:
-            car.speed -= self.BOOST_AMOUNT
+        """Pousse la voiture dans la direction où elle pointe.
+
+        En marche arrière, la poussée est dans l'autre sens.
+        """
+        dx, dy = car.direction()
+        sign = 1 if car.speed >= 0 else -1
+        car.vx += dx * self.BOOST_AMOUNT * sign
+        car.vy += dy * self.BOOST_AMOUNT * sign
 
 
 class Checkpoint(Block):

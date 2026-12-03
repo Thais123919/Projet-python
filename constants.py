@@ -19,8 +19,8 @@ CAR_GRIP_RECOVERY = 0.2   # vitesse d'alignement quand la voiture adhère (0 à 
 CAR_DRIFT_FRICTION_SCALE = 0.05   # convertit drift_friction en perte de vitesse par frame (ex route : 0.9 * 0.05 = 4.5 % de vitesse perdue par frame)
 
 # Course (le nombre de points de passage est compté dans chaque circuit)
- # Nombre de tours à faire pour gagner, pour chaque circuit (même ordre que CIRCUIT_LAYOUTS)
-CIRCUIT_LAPS = [3, 3, 2]     
+# Nombre de tours à faire pour gagner, pour chaque circuit (même ordre que CIRCUIT_LAYOUTS)
+CIRCUIT_LAPS = [3, 3, 2]
 
 class GameState:
     """Les différents états (écrans) du jeu."""
@@ -39,10 +39,10 @@ CIRCUIT_NAMES = ["Circuit 1 (simple)", "Circuit 2 (anneau)",
 # Blocs (toujours posés sur de la route) :
 #   1 / 2 = départ du joueur 1 / 2      + = boost
 #   a, b, c, d = points de passage       L = ligne d'arrivée
-# Les voitures partent vers le bas de l'écran.
+# Les voitures partent vers le haut de l'écran.
 CIRCUIT_LAYOUTS = [
-    # Circuit 1 : grand terrain de route. On descend passer le point "a",
-    # puis on fait demi-tour pour repasser la ligne d'arrivée.
+    # Circuit 1 : grand terrain de route. On va passer le point "a" en bas,
+    # puis on revient repasser la ligne d'arrivée.
     [
         "RRRRRRRRRRRRRRRR",
         "RRRRRRRRRRRRRRRR",

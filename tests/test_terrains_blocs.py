@@ -14,10 +14,15 @@ from constants import CIRCUIT_LAYOUTS
 
 
 class FakeCar:
-    """Fausse voiture : juste une vitesse, pour tester le boost."""
+    """Fausse voiture qui pointe vers le haut de l'écran, pour tester le boost."""
 
-    def __init__(self, speed):
-        self.speed = speed
+    def __init__(self, vy):
+        self.vx = 0.0
+        self.vy = vy
+        self.speed = -vy            # vers le haut = vers l'avant
+
+    def direction(self):
+        return 0.0, -1.0            # vecteur qui pointe vers le haut
 
 
 class TestTerrainsBlocs(unittest.TestCase):
@@ -43,9 +48,9 @@ class TestTerrainsBlocs(unittest.TestCase):
         self.assertIsInstance(tile.block, Boost)
 
     def test_boost_augmente_la_vitesse(self):
-        car = FakeCar(1.0)
+        car = FakeCar(-1.0)          # la voiture roule vers le haut
         Boost().on_enter(car)
-        self.assertEqual(car.speed, 1.0 + Boost.BOOST_AMOUNT)
+        self.assertEqual(car.vy, -1.0 - Boost.BOOST_AMOUNT)
 
     def test_circuits(self):
         # Chaque circuit a ses deux départs et au moins un point de passage.
