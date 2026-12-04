@@ -55,23 +55,25 @@ Fichiers : `model/race_coordinator.py`, `controller/input_handler.py`, `controll
 
 
 
-## Installation ??????
+## Installation détaillée
 
 1. Cloner le dépôt
     ```sh
-    git clone url_de_mon_projet.git
+    git clone https://github.com/Thais123919/Projet-python.git
+    cd Projet-python
     ```
 
-2. Créer un environnement virtuel
+2. Créer un environnement virtuel (optionnel)
+    ```sh
+    python -m venv venv
+    ```
 
 3. Installer les dépendances
     ```sh
     pip install -r requirements.txt
     ```
 
-
-## Contributeurs et contributrices
-
-- Omar
-- Rabi
-- Thaïs Bourguignon
+4. Lancer le jeu
+    ```sh
+    python main.py
+    ```
